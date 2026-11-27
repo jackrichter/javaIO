@@ -62,7 +62,7 @@ public class FileObjectExample {
         System.out.println("Absolute path: " + file1.getAbsolutePath());
         System.out.println("Canonical path: " + file1.getCanonicalPath());
 
-        // Parent
+        // Get Parent
         System.out.println("Parent for file2: " + file2.getParent());
         System.out.println("Parent for dir2: " + dir2.getParent());
         System.out.println("Parent for dir3: " + dir3.getParent());
