@@ -24,5 +24,9 @@ public class StringReaderAndWriterExample {
             throw new RuntimeException(e);
         }
         System.out.println(out.toString());
+
+        /**
+         * Attn. No need to close the reader and writer because no resources are allocated.
+         */
     }
 }
