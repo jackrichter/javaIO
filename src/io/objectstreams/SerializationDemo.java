@@ -7,9 +7,12 @@ public class SerializationDemo {
 
     static void main(String[] args) throws IOException, ClassNotFoundException {
         Player p1 = new Player();
+        User u1 = new User(101L, "Thanos", "xyz");
         p1.setLevel(55);
         p1.setUsername("Thanos");
         p1.setPoints(345657);
+        p1.setUserDetails(u1);
+
 
         serialize(p1, "D:/Udemy9/JavaIO-NIO-NIO2/MySerializedObjects/playerInfo.bin");
 

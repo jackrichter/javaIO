@@ -11,6 +11,7 @@ public class Player implements Serializable {
     private Integer level;
     private Integer points;
     private String username;
+    private transient User userDetails;        // Makes Serializable ignore this field!
 
     public Integer getLevel() {
         return level;
@@ -36,12 +37,21 @@ public class Player implements Serializable {
         this.username = username;
     }
 
+    public User getUserDetails() {
+        return userDetails;
+    }
+
+    public void setUserDetails(User userDetails) {
+        this.userDetails = userDetails;
+    }
+
     @Override
     public String toString() {
         return "Player{" +
                 "level=" + level +
                 ", points=" + points +
                 ", username='" + username + '\'' +
+                ", userDetails=" + userDetails +
                 '}';
     }
 }
