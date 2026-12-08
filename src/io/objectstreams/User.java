@@ -1,9 +1,16 @@
 package io.objectstreams;
 
-public class User {
+import java.io.Serial;
+import java.io.Serializable;
+
+public class User implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 7928371901797490312L;
+
     private Long userId;
     private String username;
-    private String password;
+    private transient String password;      // Does not serialize this field
 
     public User(Long userId, String username, String password) {
         this.userId = userId;

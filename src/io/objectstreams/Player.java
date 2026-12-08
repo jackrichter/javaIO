@@ -11,7 +11,7 @@ public class Player implements Serializable {
     private Integer level;
     private Integer points;
     private String username;
-    private transient User userDetails;        // Makes Serializable ignore this field!
+    private User userDetails;
 
     public Integer getLevel() {
         return level;
