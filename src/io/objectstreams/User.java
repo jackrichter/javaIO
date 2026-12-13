@@ -1,7 +1,6 @@
 package io.objectstreams;
 
-import java.io.Serial;
-import java.io.Serializable;
+import java.io.*;
 
 public class User implements Serializable {
 
@@ -13,9 +12,29 @@ public class User implements Serializable {
     private transient String password;      // Does not serialize this field
 
     public User(Long userId, String username, String password) {
+        super();
         this.userId = userId;
         this.username = username;
         this.password = password;
+    }
+
+    /// ***To override serialization we implement write and readObject as private methods(important!)***
+    private void writeObject(ObjectOutputStream oos) throws IOException {
+
+        oos.defaultWriteObject();           // Need to call this method to serialize non-transient fields
+        oos.writeUTF(username + "047"); // Just an example
+        oos.writeUTF("Some encryption" + password);
+    }
+
+    private void readObject(ObjectInputStream ois) throws IOException, ClassNotFoundException {
+
+        // The default reading must be done first
+        ois.defaultReadObject();
+
+        // The customized fields MUST be read in the same order as written!
+        username = ois.readUTF();
+        String pass = ois.readUTF();
+        password = pass.substring(14);
     }
 
     public Long getUserId() {
