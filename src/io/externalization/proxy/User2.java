@@ -1,8 +1,8 @@
-package io.externalization.overrideserialization;
+package io.externalization.proxy;
 
 import java.io.*;
 
-public class User implements Serializable {
+public class User2 implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 7928371901797490312L;
@@ -11,7 +11,7 @@ public class User implements Serializable {
     private String username;
     private transient String password;      // Does not serialize this field
 
-    public User(Long userId, String username, String password) {
+    public User2(Long userId, String username, String password) {
         super();
         this.userId = userId;
         this.username = username;
@@ -34,7 +34,7 @@ public class User implements Serializable {
         // The customized fields MUST be read in the same order as written!
         username = ois.readUTF();
         String pass = ois.readUTF();
-        password = pass.substring(14);
+        password = pass.substring(15);
     }
 
     public Long getUserId() {

@@ -5,7 +5,7 @@ import io.objectstreams.User;
 import java.io.Serial;
 import java.io.Serializable;
 
-public class Player implements Serializable {
+public class Player1 implements Serializable {
 
     @Serial
     private static final long serialVersionUID = -5372411087151108206L;
@@ -13,7 +13,7 @@ public class Player implements Serializable {
     private Integer level;
     private Integer points;
     private String username;
-    private io.objectstreams.User userDetails;
+    private User1 userDetails;
 
     public Integer getLevel() {
         return level;
@@ -39,17 +39,17 @@ public class Player implements Serializable {
         this.username = username;
     }
 
-    public io.objectstreams.User getUserDetails() {
+    public User1 getUserDetails() {
         return userDetails;
     }
 
-    public void setUserDetails(User userDetails) {
+    public void setUserDetails(User1 userDetails) {
         this.userDetails = userDetails;
     }
 
     @Override
     public String toString() {
-        return "Player{" +
+        return "Player1{" +
                 "level=" + level +
                 ", points=" + points +
                 ", username='" + username + '\'' +
